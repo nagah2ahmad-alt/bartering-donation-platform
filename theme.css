@@ -1,0 +1,252 @@
+:root {
+  --color-gallery-black: #000000;
+  --color-charcoal-stage: #111111;
+  --color-ink: #1d1d1f;
+  --color-porcelain: #f5f5f7;
+  --color-paper: #ffffff;
+  --color-steel: #86868b;
+  --color-graphite: #6e6e73;
+  --color-control-charcoal: #333336;
+  --color-apple-blue: #0071e3;
+  --color-link-blue: #0066cc;
+  --color-pulse-red: #ff3037;
+  --color-vital-green: #00d959;
+  --accent-cyan: #38bdf8;
+  --accent-emerald: #10b981;
+  --accent-violet: #a855f7;
+}
+
+html, body {
+  min-height: 100vh;
+  margin: 0;
+  padding: 0;
+  background-color: #060913 !important;
+  color: var(--color-porcelain);
+  font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  overflow-x: hidden;
+  position: relative;
+}
+
+/* خلفية أورورا + توهج متعدد الطبقات */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 65% 55% at 14% 18%, rgba(56, 189, 248, 0.25), transparent 62%),
+    radial-gradient(ellipse 60% 55% at 86% 24%, rgba(168, 85, 247, 0.21), transparent 62%),
+    radial-gradient(ellipse 70% 55% at 72% 86%, rgba(16, 185, 129, 0.20), transparent 66%),
+    radial-gradient(ellipse 55% 45% at 24% 84%, rgba(0, 113, 227, 0.16), transparent 62%),
+    linear-gradient(160deg, #050811 0%, #0d1528 52%, #05070e 100%);
+}
+
+/* مسارات ضوئية متحركة في الخلفية */
+body::after {
+  content: "";
+  position: fixed;
+  inset: -12%;
+  z-index: 1;
+  pointer-events: none;
+  opacity: 0.42;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 900' fill='none'%3E%3Cdefs%3E%3ClinearGradient id='t1' x1='0' y1='0' x2='1440' y2='900'%3E%3Cstop offset='0%25' stop-color='%2338bdf8' stop-opacity='0'/%3E%3Cstop offset='50%25' stop-color='%2338bdf8' stop-opacity='0.95'/%3E%3Cstop offset='100%25' stop-color='%237dd3fc' stop-opacity='0'/%3E%3C/linearGradient%3E%3ClinearGradient id='t2' x1='1440' y1='0' x2='0' y2='900'%3E%3Cstop offset='0%25' stop-color='%2310b981' stop-opacity='0'/%3E%3Cstop offset='50%25' stop-color='%2334d399' stop-opacity='0.9'/%3E%3Cstop offset='100%25' stop-color='%2310b981' stop-opacity='0'/%3E%3C/linearGradient%3E%3ClinearGradient id='t3' x1='0' y1='900' x2='1440' y2='0'%3E%3Cstop offset='0%25' stop-color='%23a855f7' stop-opacity='0'/%3E%3Cstop offset='50%25' stop-color='%23c084fc' stop-opacity='0.85'/%3E%3Cstop offset='100%25' stop-color='%2338bdf8' stop-opacity='0'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M-80 620C210 380 490 770 820 510C1110 280 1280 430 1520 260' stroke='rgba(148,163,184,0.22)' stroke-width='1.3'/%3E%3Cpath d='M-80 670C250 440 520 820 860 565C1145 350 1310 485 1520 325' stroke='rgba(148,163,184,0.18)' stroke-width='1.1'/%3E%3Cpath d='M-80 240C250 110 520 430 860 220C1120 60 1320 180 1520 90' stroke='rgba(148,163,184,0.18)' stroke-width='1.1'/%3E%3Cpath d='M-80 620C210 380 490 770 820 510C1110 280 1280 430 1520 260' stroke='url(%23t1)' stroke-width='3' stroke-linecap='round' stroke-dasharray='260 940'/%3E%3Cpath d='M-80 670C250 440 520 820 860 565C1145 350 1310 485 1520 325' stroke='url(%23t2)' stroke-width='2.6' stroke-linecap='round' stroke-dasharray='220 980'/%3E%3Cpath d='M-80 240C250 110 520 430 860 220C1120 60 1320 180 1520 90' stroke='url(%23t3)' stroke-width='2.4' stroke-linecap='round' stroke-dasharray='180 1020'/%3E%3C/svg%3E");
+  background-size: cover;
+  background-position: center;
+  animation: bbTrailDrift 14s ease-in-out infinite alternate;
+}
+
+body > *:not(.bb-ambient-orbs) {
+  position: relative;
+  z-index: 2;
+}
+
+/* هالات ضوئية متحركة ناعمة على كامل المساحة */
+.bb-ambient-orbs {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.bb-orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(90px);
+  opacity: 0.48;
+  animation: bbFloat 17s ease-in-out infinite alternate;
+}
+
+.bb-orb-1 {
+  width: 520px;
+  height: 440px;
+  top: -120px;
+  inset-inline-start: -120px;
+  background: radial-gradient(circle, rgba(56, 189, 248, 0.42), transparent 70%);
+}
+
+.bb-orb-2 {
+  width: 500px;
+  height: 440px;
+  bottom: -130px;
+  inset-inline-end: -110px;
+  background: radial-gradient(circle, rgba(16, 185, 129, 0.34), transparent 70%);
+  animation-delay: -7s;
+}
+
+@keyframes bbFloat {
+  0% { transform: translate3d(0, 0, 0) scale(1); }
+  50% { transform: translate3d(26px, -20px, 0) scale(1.06); }
+  100% { transform: translate3d(-20px, 22px, 0) scale(0.96); }
+}
+
+@keyframes bbTrailDrift {
+  0% { transform: translate3d(-1.5%, -1%, 0) scale(1); opacity: 0.34; }
+  50% { transform: translate3d(1.5%, 1.2%, 0) scale(1.03); opacity: 0.54; }
+  100% { transform: translate3d(-1%, 1.5%, 0) scale(1.01); opacity: 0.38; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body::after,
+  .bb-orb {
+    animation: none;
+  }
+}
+
+/* شريط التنقل العلوي الموحد لكل الصفحات */
+.custom-navbar {
+  background-color: rgba(8, 12, 22, 0.84) !important;
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.09);
+  padding: 11px 0;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+}
+
+/* شارة اسم المستخدم */
+.bb-user-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 13px;
+  border-radius: 999px;
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: #e0f2fe;
+  background: rgba(56, 189, 248, 0.14);
+  border: 1px solid rgba(56, 189, 248, 0.32);
+  white-space: nowrap;
+}
+
+/* أزرار التنقل العلوية المرتبة */
+.bb-nav-pill,
+.btn-apple-ghost {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.11);
+  color: var(--color-porcelain);
+  border-radius: 10px;
+  padding: 6px 12px;
+  font-size: 13px;
+  font-weight: 500;
+  transition: all 0.2s ease;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+}
+
+.bb-nav-pill:hover,
+.btn-apple-ghost:hover {
+  border-color: rgba(56, 189, 248, 0.38);
+  color: var(--color-paper);
+  background: rgba(255, 255, 255, 0.10);
+  transform: translateY(-1px);
+}
+
+/* زر تغيير اللغة */
+.bb-lang-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 11px;
+  border-radius: 10px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--color-paper);
+  background: rgba(124, 58, 237, 0.18);
+  border: 1px solid rgba(167, 139, 250, 0.35);
+  text-decoration: none;
+  transition: all 0.2s ease;
+  white-space: nowrap;
+}
+
+.bb-lang-btn:hover {
+  color: var(--color-paper);
+  background: rgba(124, 58, 237, 0.30);
+  border-color: rgba(167, 139, 250, 0.55);
+}
+
+/* زر تسجيل الخروج */
+.bb-logout-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  color: #fda4af;
+  background: rgba(255, 48, 55, 0.12);
+  border: 1px solid rgba(255, 48, 55, 0.28);
+  text-decoration: none;
+  transition: all 0.2s ease;
+}
+
+.bb-logout-btn:hover {
+  color: var(--color-paper);
+  background: rgba(255, 48, 55, 0.25);
+  border-color: rgba(255, 48, 55, 0.48);
+}
+
+/* زر التفاعل الأساسي */
+.btn-apple-primary {
+  background: linear-gradient(135deg, #0284c7, var(--accent-emerald));
+  color: var(--color-paper);
+  border: none;
+  border-radius: 11px;
+  padding: 9px 20px;
+  font-size: 14px;
+  font-weight: 600;
+  transition: all 0.2s ease;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+
+.btn-apple-primary:hover {
+  background: linear-gradient(135deg, #0369a1, #059669);
+  color: var(--color-paper);
+  transform: translateY(-1px);
+  box-shadow: 0 8px 22px rgba(16, 185, 129, 0.26);
+}
+
+/* البطاقات الزجاجية الموحدة (Cards) */
+.apple-card {
+  background-color: rgba(15, 23, 42, 0.72) !important;
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(255, 255, 255, 0.11);
+  border-radius: 26px;
+  padding: 24px;
+  box-shadow: 0 18px 42px rgba(0, 0, 0, 0.45);
+  transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.apple-card:hover {
+  transform: translateY(-5px);
+  border-color: rgba(56, 189, 248, 0.32);
+  box-shadow: 0 24px 50px rgba(0, 0, 0, 0.60);
+}
